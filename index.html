@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Juliana Souza | Psicóloga — TCC · TEA · Brusque-SC</title>
+  <meta name="description" content="Psicóloga Juliana Souza. Especialista em TCC, TEA e Neuropsicopedagogia. Atendimento presencial em Brusque-SC e online para todo o Brasil. Desde 2006.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+  <style>
+    :root {
+      --navy:    #0C2340;
+      --b800:    #1A4A8A;
+      --b700:    #1F5FAD;
+      --b600:    #2B78D4;
+      --b500:    #4A90D8;
+      --b300:    #8BBCE8;
+      --b100:    #D6EAFB;
+      --b50:     #EEF6FD;
+
+      --teal:    #1AACAC;
+      --teal100: #C4EDED;
+
+      --white:   #FFFFFF;
+      --offwhite:#F7FBFF;
+
+      --t900:    #0C1A2E;
+      --t600:    #2D4068;
+      --t400:    #5B7199;
+      --t200:    #9BB0CC;
+      --t100:    #C8D8EA;
+
+      --radius-s: 8px;
+      --radius-m: 16px;
+      --radius-l: 28px;
+      --radius-f: 9999px;
+
+      --sh-s: 0 2px 12px rgba(12,35,64,.07);
+      --sh-m: 0 6px 28px rgba(12,35,64,.11);
+      --sh-l: 0 14px 52px rgba(12,35,64,.16);
+      --tr: 220ms ease;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; -webkit-text-size-adjust: 100%; }
+    body { font-family: 'Inter', sans-serif; background: var(--offwhite); color: var(--t900); line-height: 1.65; overflow-x: hidden; }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+
+    h1, h2, h3 { font-family: 'Nunito', sans-serif; line-height: 1.2; }
+    h1 { font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 800; }
+    h2 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); font-weight: 700; }
+    h3 { font-size: 1.1rem; font-weight: 700; }
+    p  { font-size: 1rem; line-height: 1.75; color: var(--t400); }
+
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+
+    .sec-hd { text-align: center; margin-bottom: 52px; }
+    .sec-tag { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--b600); margin-bottom: 10px; }
+    .sec-title { color: var(--navy); margin-bottom: 14px; }
+    .sec-bar { width: 44px; height: 3px; background: linear-gradient(90deg, var(--b600), var(--teal)); border-radius: 2px; margin: 0 auto 14px; }
+    .sec-sub { max-width: 540px; margin: 0 auto; }
+
+    /* NAVBAR */
+    .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 200; background: rgba(247,251,255,.94); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); border-bottom: 1px solid rgba(12,35,64,.07); transition: box-shadow var(--tr); }
+    .nav.scrolled { box-shadow: var(--sh-m); }
+    .nav-in { display: flex; align-items: center; justify-content: space-between; height: 66px; }
+    .nav-brand .nb-name { font-family: 'Nunito', sans-serif; font-size: 1.1rem; font-weight: 800; color: var(--navy); display: block; line-height: 1.2; }
+    .nav-brand .nb-sub  { font-size: .68rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--b600); }
+    .nav-cta { display: inline-flex; align-items: center; gap: 8px; background: var(--b700); color: var(--white); padding: 10px 22px; border-radius: var(--radius-f); font-size: .85rem; font-weight: 600; transition: background var(--tr), transform var(--tr), box-shadow var(--tr); box-shadow: 0 2px 12px rgba(27,80,170,.28); }
+    .nav-cta:hover { background: var(--b600); transform: translateY(-1px); box-shadow: 0 4px 20px rgba(27,80,170,.36); }
+    .nav-cta i { width: 15px; height: 15px; }
+
+    /* HERO */
+    .hero {
+      min-height: 100dvh;
+      background: var(--white);
+      display: flex;
+      align-items: center;
+      padding-top: 66px;
+      overflow: hidden;
+      position: relative;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 640px; height: 640px;
+      border-radius: 55% 45% 60% 40% / 48% 58% 42% 52%;
+      background: var(--b50);
+      right: -140px; top: 50%;
+      transform: translateY(-50%);
+      z-index: 0;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 280px; height: 280px;
+      border-radius: 40% 60% 35% 65% / 60% 40% 60% 40%;
+      background: var(--teal100);
+      left: -60px; bottom: -50px;
+      z-index: 0;
+      opacity: .55;
+    }
+    .hero-in {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 60px;
+      align-items: center;
+      padding: 88px 0 80px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Hero copy */
+    .hero-since { display: inline-flex; align-items: center; gap: 8px; background: var(--b50); border: 1px solid var(--b100); color: var(--b700); border-radius: var(--radius-f); padding: 6px 14px; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 20px; }
+    .hero-since i { width: 13px; height: 13px; color: var(--teal); }
+    .hero-title { color: var(--navy); margin-bottom: 8px; }
+    .hero-title em { font-style: normal; color: var(--b600); }
+    .hero-sub { font-family: 'Nunito', sans-serif; font-size: 1.1rem; font-weight: 600; color: var(--teal); margin-bottom: 18px; letter-spacing: .01em; }
+    .hero-desc { font-size: 1.05rem; max-width: 500px; margin-bottom: 36px; }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 32px; }
+    .hero-trust { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .hero-trust-item { display: flex; align-items: center; gap: 7px; font-size: .8rem; font-weight: 600; color: var(--t400); }
+    .hero-trust-item i { width: 14px; height: 14px; color: var(--b500); }
+    .hero-trust-sep { width: 1px; height: 14px; background: var(--t100); flex-shrink: 0; }
+
+    /* Buttons */
+    .btn-primary { display: inline-flex; align-items: center; gap: 10px; background: var(--b700); color: var(--white); padding: 13px 28px; border-radius: var(--radius-f); font-weight: 700; font-size: .95rem; transition: all var(--tr); box-shadow: 0 4px 18px rgba(27,80,170,.28); }
+    .btn-primary:hover { background: var(--b600); transform: translateY(-2px); box-shadow: 0 6px 26px rgba(27,80,170,.38); }
+    .btn-outline { display: inline-flex; align-items: center; gap: 10px; border: 2px solid var(--b300); color: var(--b700); padding: 13px 28px; border-radius: var(--radius-f); font-weight: 600; font-size: .95rem; transition: all var(--tr); }
+    .btn-outline:hover { border-color: var(--b600); background: var(--b50); transform: translateY(-2px); }
+    .btn-primary i, .btn-outline i { width: 18px; height: 18px; }
+
+    /* Hero foto */
+    .hero-visual { position: relative; }
+    .hero-photo-wrap { position: relative; width: min(420px, 100%); margin: 0 auto; }
+    .hero-photo-bg { position: absolute; inset: 16px -16px -16px 16px; background: var(--b100); border-radius: var(--radius-l); }
+    .hero-photo { position: relative; z-index: 1; width: 100%; border-radius: var(--radius-l); object-fit: cover; aspect-ratio: 4/5; box-shadow: var(--sh-l); display: block; }
+    .hero-chip { position: absolute; z-index: 2; background: var(--white); border-radius: var(--radius-m); padding: 12px 16px; box-shadow: var(--sh-m); display: flex; align-items: center; gap: 10px; border: 1px solid var(--b100); }
+    .hero-chip-tl { top: -16px; left: -16px; }
+    .hero-chip-br { bottom: -16px; right: -16px; }
+    .hc-icon { width: 36px; height: 36px; background: var(--b50); border-radius: var(--radius-s); display: flex; align-items: center; justify-content: center; color: var(--b600); flex-shrink: 0; }
+    .hc-icon i { width: 18px; height: 18px; }
+    .hc-val { font-family: 'Nunito', sans-serif; font-size: 1rem; font-weight: 800; color: var(--navy); display: block; line-height: 1.1; }
+    .hc-lbl { font-size: .65rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--t200); }
+
+    /* ABOUT */
+    .about { padding: 110px 0; background: var(--b50); }
+    .about-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+    .about-body .sec-tag, .about-body .sec-title, .about-body .sec-bar { text-align: left; margin-left: 0; }
+    .about-body .sec-bar { margin: 0 0 24px; }
+    .about-quote { font-family: 'Nunito', sans-serif; font-size: 1.05rem; font-style: italic; color: var(--b700); line-height: 1.65; border-left: 3px solid var(--b300); padding-left: 18px; margin-bottom: 20px; font-weight: 600; }
+    .about-body p { margin-bottom: 14px; }
+    .about-chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 22px 0; }
+    .achip { display: inline-flex; align-items: center; gap: 6px; background: var(--b50); color: var(--b700); border: 1px solid var(--b100); padding: 6px 14px; border-radius: var(--radius-f); font-size: .82rem; font-weight: 600; }
+    .achip i { width: 13px; height: 13px; }
+    .about-badges { display: flex; flex-direction: column; gap: 10px; }
+    .about-badge { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-radius: var(--radius-m); background: var(--white); box-shadow: var(--sh-s); }
+    .about-badge-ico { width: 38px; height: 38px; flex-shrink: 0; background: var(--b50); border-radius: var(--radius-s); display: flex; align-items: center; justify-content: center; color: var(--b600); }
+    .about-badge-ico i { width: 17px; height: 17px; }
+    .about-badge h4 { font-size: .86rem; color: var(--navy); margin-bottom: 1px; font-family: 'Inter', sans-serif; font-weight: 700; }
+    .about-badge p { font-size: .78rem; margin: 0; line-height: 1.4; }
+    .about-img-wrap { position: relative; }
+    .about-img-bg { position: absolute; inset: -14px 14px 14px -14px; background: var(--b100); border-radius: var(--radius-l); }
+    .about-img { position: relative; z-index: 1; width: 100%; border-radius: var(--radius-l); object-fit: cover; object-position: center 15%; aspect-ratio: 1/1; box-shadow: var(--sh-l); display: block; }
+
+    /* SPECIALTIES */
+    .specialties { padding: 110px 0; background: var(--white); }
+    .spec-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .spec-card { background: var(--offwhite); border-radius: var(--radius-l); padding: 30px 24px; border: 1px solid var(--b100); transition: all 240ms ease; }
+    .spec-card:hover { transform: translateY(-4px); box-shadow: var(--sh-m); background: var(--white); border-color: var(--b300); }
+    .spec-ico { width: 54px; height: 54px; margin-bottom: 18px; background: var(--b50); border-radius: var(--radius-m); display: flex; align-items: center; justify-content: center; color: var(--b600); transition: background var(--tr); }
+    .spec-ico i { width: 26px; height: 26px; }
+    .spec-card:hover .spec-ico { background: var(--b700); color: var(--white); }
+    .spec-name { font-family: 'Nunito', sans-serif; font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+    .spec-desc { font-size: .84rem; color: var(--t400); line-height: 1.6; }
+
+    /* SCHEDULE */
+    .schedule { padding: 110px 0; background: var(--b50); }
+    .sch-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+    .sch-table { background: var(--white); border-radius: var(--radius-l); overflow: hidden; box-shadow: var(--sh-s); border: 1px solid var(--b100); }
+    .sch-row { display: grid; grid-template-columns: 1fr auto; padding: 14px 22px; border-bottom: 1px solid var(--b50); transition: background var(--tr); align-items: center; }
+    .sch-row:last-child { border-bottom: none; }
+    .sch-row:hover { background: var(--b50); }
+    .sch-row .r-day { font-weight: 600; font-size: .9rem; color: var(--navy); }
+    .sch-row .r-hr  { font-size: .85rem; color: var(--t400); font-weight: 500; }
+    .sch-row.closed .r-day { color: var(--t200); }
+    .sch-row.closed .r-hr  { color: #E53E3E; font-weight: 600; font-size: .82rem; }
+    .sch-row.today { background: var(--b50); border-left: 3px solid var(--b600); }
+    .sch-row.today .r-day { color: var(--b700); font-weight: 700; }
+    .sch-note { font-size: .78rem; color: var(--t200); padding: 12px 22px; border-top: 1px solid var(--b50); text-align: center; font-style: italic; }
+    .contact-stack { display: flex; flex-direction: column; gap: 14px; }
+    .cc { background: var(--white); border-radius: var(--radius-m); padding: 18px 20px; box-shadow: var(--sh-s); display: flex; align-items: flex-start; gap: 14px; border: 1px solid var(--b100); }
+    .cc-ico { width: 42px; height: 42px; flex-shrink: 0; background: var(--b50); border-radius: var(--radius-s); display: flex; align-items: center; justify-content: center; color: var(--b600); }
+    .cc-ico i { width: 19px; height: 19px; }
+    .cc-body h4 { font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--t200); margin-bottom: 3px; }
+    .cc-body p, .cc-body a { font-size: .9rem; font-weight: 600; color: var(--navy); }
+    .cc-body a:hover { color: var(--b600); }
+    .wa-btn { display: flex; align-items: center; justify-content: center; gap: 12px; background: #25D366; color: var(--white); padding: 15px 32px; border-radius: var(--radius-f); font-weight: 700; font-size: .98rem; transition: all var(--tr); box-shadow: 0 4px 18px rgba(37,211,102,.28); }
+    .wa-btn:hover { background: #1ebe5a; transform: translateY(-2px); box-shadow: 0 6px 26px rgba(37,211,102,.4); }
+    .wa-btn svg { width: 22px; height: 22px; flex-shrink: 0; }
+
+    /* LOCATION */
+    .location { padding: 110px 0; background: var(--white); }
+    .loc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+    .loc-map { border-radius: var(--radius-l); overflow: hidden; box-shadow: var(--sh-l); height: 380px; }
+    .loc-map iframe { width: 100%; height: 100%; border: 0; }
+    .loc-details { display: flex; flex-direction: column; gap: 18px; }
+    .ld-item { display: flex; align-items: flex-start; gap: 14px; }
+    .ld-icon { width: 42px; height: 42px; flex-shrink: 0; background: var(--b50); border-radius: var(--radius-s); display: flex; align-items: center; justify-content: center; color: var(--b600); }
+    .ld-icon i { width: 18px; height: 18px; }
+    .ld-body h4 { font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--t200); margin-bottom: 3px; }
+    .ld-body p { font-size: .9rem; color: var(--navy); line-height: 1.5; }
+    .ld-body a { font-size: .88rem; color: var(--b600); font-weight: 600; }
+    .ld-body a:hover { color: var(--b700); }
+    .ext-link { display: inline-flex; align-items: center; gap: 8px; color: var(--b700); font-weight: 700; font-size: .88rem; padding: 11px 22px; border: 2px solid var(--b100); border-radius: var(--radius-f); background: var(--b50); transition: all var(--tr); }
+    .ext-link:hover { background: var(--b700); color: var(--white); border-color: var(--b700); }
+    .ext-link i { width: 14px; height: 14px; }
+
+    /* FOOTER */
+    .footer { background: var(--navy); padding: 44px 0; text-align: center; }
+    .footer-in { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .ft-name { font-family: 'Nunito', sans-serif; font-size: 1.2rem; font-weight: 800; color: var(--white); }
+    .ft-crp { font-size: .75rem; color: rgba(255,255,255,.35); letter-spacing: .06em; }
+    .ft-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; justify-content: center; margin-top: 6px; }
+    .ft-sep { width: 1px; height: 20px; background: rgba(255,255,255,.15); }
+    .ft-addr { font-size: .82rem; color: rgba(255,255,255,.4); }
+    .ft-dev { font-size: .82rem; color: rgba(255,255,255,.4); }
+    .ft-dev a { color: var(--b300); font-weight: 600; transition: color var(--tr); }
+    .ft-dev a:hover { color: var(--b100); }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .spec-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-in { gap: 40px; }
+    }
+    @media (max-width: 768px) {
+      .container { padding: 0 20px; }
+      .about, .specialties, .schedule, .location { padding: 64px 0; }
+      .sec-hd { margin-bottom: 36px; }
+      .nav-cta { padding: 9px 16px; font-size: .8rem; }
+      .nav-cta i { display: none; }
+
+      /* Hero */
+      .hero::before { width: 300px; height: 300px; right: -80px; top: 5%; transform: none; opacity: .45; }
+      .hero::after  { display: none; }
+      .hero-in { grid-template-columns: 1fr; gap: 40px; padding: 56px 0 60px; }
+      .hero-copy { text-align: center; }
+      .hero-since { justify-content: center; }
+      .hero-desc  { margin: 0 auto 32px; }
+      .hero-btns  { justify-content: center; }
+      .hero-trust { justify-content: center; }
+      .hero-photo-wrap { width: min(320px, 80%); margin: 0 auto; }
+      .hero-photo-bg { inset: 10px -10px -10px 10px; }
+      .hero-chip-tl { top: -10px; left: -10px; }
+      .hero-chip-br { bottom: -10px; right: -10px; }
+
+      /* About */
+      .about-inner { grid-template-columns: 1fr; gap: 48px; }
+      .about-img-wrap { max-width: 460px; margin: 0 auto; }
+      .about-body .sec-tag, .about-body .sec-title { text-align: center; }
+      .about-body .sec-bar { margin: 0 auto 24px; }
+      .about-chips { justify-content: center; }
+
+      /* Schedule / Location */
+      .sch-grid { grid-template-columns: 1fr; gap: 32px; }
+      .loc-grid { grid-template-columns: 1fr; gap: 32px; }
+      .loc-map { height: 300px; }
+    }
+    @media (max-width: 480px) {
+      .container { padding: 0 16px; }
+      .about, .specialties, .schedule, .location { padding: 48px 0; }
+      .sec-hd { margin-bottom: 28px; }
+      .nb-sub { display: none; }
+      .nav-cta { padding: 9px 14px; }
+
+      /* Hero */
+      .hero-in { padding: 44px 0 52px; gap: 28px; }
+      .hero-title { font-size: clamp(2rem, 9vw, 2.6rem); }
+      .hero-trust { gap: 8px; flex-wrap: wrap; justify-content: center; }
+      .hero-trust-sep { display: none; }
+      .hero-btns { flex-direction: column; align-items: stretch; }
+      .btn-primary, .btn-outline { justify-content: center; width: 100%; }
+      .hero-photo-wrap { width: 100%; }
+      .hero-chip { display: none; }
+
+      /* About */
+      .about-quote { font-size: .95rem; }
+      .about-badges { gap: 8px; }
+
+      /* Specialties: 2 colunas compactas no mobile */
+      .spec-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .spec-card { padding: 20px 16px; border-radius: var(--radius-m); }
+      .spec-ico { width: 42px; height: 42px; margin-bottom: 12px; }
+      .spec-ico i { width: 20px; height: 20px; }
+      .spec-name { font-size: .88rem; margin-bottom: 6px; }
+      .spec-desc { font-size: .78rem; line-height: 1.5; }
+
+      /* Schedule */
+      .sch-row { padding: 13px 16px; }
+      .cc { padding: 14px 16px; }
+
+      /* Location */
+      .loc-map { height: 240px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav" id="navbar">
+  <div class="container">
+    <div class="nav-in">
+      <a href="#inicio" class="nav-brand" aria-label="Início">
+        <span class="nb-name">Juliana Souza</span>
+        <span class="nb-sub">Psicóloga · CRP</span>
+      </a>
+      <a href="https://wa.me/5547996656158?text=Ol%C3%A1%20Juliana%2C%20gostaria%20de%20agendar%20uma%20consulta!"
+         target="_blank" rel="noopener noreferrer" class="nav-cta">
+        <i data-lucide="calendar"></i>
+        Agendar Consulta
+      </a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero" id="inicio">
+  <div class="container">
+    <div class="hero-in">
+
+      <div class="hero-copy">
+        <div class="hero-since">
+          <i data-lucide="star"></i>
+          Psicóloga desde 2006
+        </div>
+        <p class="hero-sub">Espaço Pensar · Sentir · Agir</p>
+        <h1 class="hero-title">Um passo do tamanho<br><em>que você quiser</em></h1>
+        <p class="hero-desc">Cuide da sua saúde mental com quem tem experiência e dedicação. Atendimento presencial em Brusque-SC e online para todo o Brasil.</p>
+        <div class="hero-btns">
+          <a href="https://wa.me/5547996656158?text=Ol%C3%A1%20Juliana%2C%20gostaria%20de%20agendar%20uma%20consulta!"
+             target="_blank" rel="noopener noreferrer" class="btn-primary">
+            <i data-lucide="calendar-check"></i>
+            Agendar Consulta
+          </a>
+          <a href="https://www.instagram.com/julianasouzapsicologa"
+             target="_blank" rel="noopener noreferrer" class="btn-outline">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            @julianasouzapsicologa
+          </a>
+        </div>
+        <div class="hero-trust">
+          <div class="hero-trust-item"><i data-lucide="monitor"></i> Atendimento Online</div>
+          <div class="hero-trust-sep"></div>
+          <div class="hero-trust-item"><i data-lucide="map-pin"></i> Presencial — Brusque-SC</div>
+          <div class="hero-trust-sep"></div>
+          <div class="hero-trust-item"><i data-lucide="brain"></i> TCC · TEA</div>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-photo-wrap">
+          <div class="hero-photo-bg"></div>
+          <img src="281148546_5176097409139165_5015953713232076791_n.jpg"
+               alt="Psicóloga Juliana Souza" class="hero-photo">
+          <div class="hero-chip hero-chip-tl">
+            <div class="hc-icon"><i data-lucide="star"></i></div>
+            <div>
+              <span class="hc-val">Desde 2006</span>
+              <span class="hc-lbl">Psicóloga</span>
+            </div>
+          </div>
+          <div class="hero-chip hero-chip-br">
+            <div class="hc-icon"><i data-lucide="monitor"></i></div>
+            <div>
+              <span class="hc-val">Online</span>
+              <span class="hc-lbl">Todo o Brasil</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="about" id="sobre">
+  <div class="container">
+    <div class="about-inner">
+
+      <div class="about-body">
+        <div class="sec-tag">Quem sou eu</div>
+        <h2 class="sec-title">Experiência e dedicação a serviço da sua saúde mental</h2>
+        <div class="sec-bar"></div>
+        <blockquote class="about-quote">
+          "Ajudo as pessoas a pensar suas vidas. Um passo do tamanho que você quiser — um passo a mais para a atitude de se cuidar mentalmente e emocionalmente."
+        </blockquote>
+        <p>Sou Juliana Souza, psicóloga com trajetória diversificada desde 2006. Atuei com recrutamento e seleção, gestão de pessoas, programas de DST/AIDS, sexualidade na adolescência, serviço de família acolhedora e saúde mental clínica.</p>
+        <p>Tenho especialização em Neuropsicopedagogia, Terapia Cognitivo-Comportamental (TCC) e Transtorno do Espectro Autista — oferecendo suporte especializado e humanizado para adolescentes e adultos.</p>
+        <div class="about-chips">
+          <span class="achip"><i data-lucide="heart"></i> Acolhimento</span>
+          <span class="achip"><i data-lucide="shield"></i> Ética</span>
+          <span class="achip"><i data-lucide="sparkles"></i> Autoconhecimento</span>
+        </div>
+        <div class="about-badges">
+          <div class="about-badge">
+            <div class="about-badge-ico"><i data-lucide="graduation-cap"></i></div>
+            <div>
+              <h4>Formação</h4>
+              <p>Psicologia · Especialização em TCC, TEA e Neuropsicopedagogia</p>
+            </div>
+          </div>
+          <div class="about-badge">
+            <div class="about-badge-ico"><i data-lucide="clock"></i></div>
+            <div>
+              <h4>Experiência</h4>
+              <p>Psicóloga desde 2006 — mais de 15 anos de atuação</p>
+            </div>
+          </div>
+          <div class="about-badge">
+            <div class="about-badge-ico"><i data-lucide="users"></i></div>
+            <div>
+              <h4>Público</h4>
+              <p>Adolescentes e adultos — presencial e online</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-img-wrap">
+        <div class="about-img-bg"></div>
+        <img src="708442197_18555895492065823_542120630875154205_n.webp"
+             alt="Juliana Souza palestrando sobre saúde mental"
+             class="about-img">
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="specialties" id="especialidades">
+  <div class="container">
+    <div class="sec-hd">
+      <div class="sec-tag">Especialidades</div>
+      <h2 class="sec-title">Como posso te ajudar</h2>
+      <div class="sec-bar"></div>
+      <p class="sec-sub">Suporte especializado para diferentes desafios emocionais, comportamentais e de aprendizado</p>
+    </div>
+    <div class="spec-grid">
+      <div class="spec-card">
+        <div class="spec-ico"><i data-lucide="brain"></i></div>
+        <div class="spec-name">Terapia TCC</div>
+        <div class="spec-desc">Técnicas baseadas em evidências para transformar padrões de pensamento e comportamento.</div>
+      </div>
+      <div class="spec-card">
+        <div class="spec-ico"><i data-lucide="puzzle"></i></div>
+        <div class="spec-name">Transtorno do Espectro Autista</div>
+        <div class="spec-desc">Suporte especializado para crianças, adolescentes e famílias no contexto do TEA.</div>
+      </div>
+      <div class="spec-card">
+        <div class="spec-ico"><i data-lucide="book-open"></i></div>
+        <div class="spec-name">Neuropsicopedagogia</div>
+        <div class="spec-desc">Avaliação e intervenção em dificuldades de aprendizagem com base neurológica e psicológica.</div>
+      </div>
+      <div class="spec-card">
+        <div class="spec-ico"><i data-lucide="wind"></i></div>
+        <div class="spec-name">Ansiedade e Depressão</div>
+        <div class="spec-desc">Tratamento focado em reduzir o sofrimento e melhorar a qualidade de vida.</div>
+      </div>
+      <div class="spec-card">
+        <div class="spec-ico"><i data-lucide="smile"></i></div>
+        <div class="spec-name">Autoconhecimento</div>
+        <div class="spec-desc">Processo terapêutico para ampliar a inteligência emocional e o entendimento de si mesmo.</div>
+      </div>
+      <div class="spec-card">
+        <div class="spec-ico"><i data-lucide="zap"></i></div>
+        <div class="spec-name">Plantão Terapêutico</div>
+        <div class="spec-desc">Atendimento de urgência emocional para suporte rápido em momentos de crise.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="schedule" id="horarios">
+  <div class="container">
+    <div class="sec-hd">
+      <div class="sec-tag">Horários</div>
+      <h2 class="sec-title">Funcionamento &amp; Contato</h2>
+      <div class="sec-bar"></div>
+    </div>
+    <div class="sch-grid">
+      <div>
+        <div class="sch-table" role="table" aria-label="Horários de atendimento">
+          <div class="sch-row" id="day-1"><span class="r-day">Segunda-feira</span><span class="r-hr">Sob agendamento</span></div>
+          <div class="sch-row" id="day-2"><span class="r-day">Terça-feira</span><span class="r-hr">Sob agendamento</span></div>
+          <div class="sch-row" id="day-3"><span class="r-day">Quarta-feira</span><span class="r-hr">Sob agendamento</span></div>
+          <div class="sch-row" id="day-4"><span class="r-day">Quinta-feira</span><span class="r-hr">Sob agendamento</span></div>
+          <div class="sch-row" id="day-5"><span class="r-day">Sexta-feira</span><span class="r-hr">Sob agendamento</span></div>
+          <div class="sch-row" id="day-6"><span class="r-day">Sábado</span><span class="r-hr">09:00 – 14:00</span></div>
+          <div class="sch-row closed" id="day-0"><span class="r-day">Domingo</span><span class="r-hr">Fechado</span></div>
+        </div>
+        <div class="sch-note">Os horários podem variar. Confirme disponibilidade pelo WhatsApp.</div>
+      </div>
+      <div class="contact-stack">
+        <div class="cc">
+          <div class="cc-ico"><i data-lucide="phone"></i></div>
+          <div class="cc-body">
+            <h4>Telefone / WhatsApp</h4>
+            <a href="tel:+5547996656158">(47) 99665-6158</a>
+          </div>
+        </div>
+        <div class="cc">
+          <div class="cc-ico"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div>
+          <div class="cc-body">
+            <h4>Instagram</h4>
+            <a href="https://www.instagram.com/julianasouzapsicologa" target="_blank" rel="noopener noreferrer">@julianasouzapsicologa</a>
+          </div>
+        </div>
+        <div class="cc">
+          <div class="cc-ico"><i data-lucide="map-pin"></i></div>
+          <div class="cc-body">
+            <h4>Endereço</h4>
+            <p>CRF PRIME – Willtay Coworking<br>R. Moritz Germano Hoffmann, 66<br>Centro — Brusque, SC 88350-180</p>
+          </div>
+        </div>
+        <a href="https://wa.me/5547996656158?text=Ol%C3%A1%20Juliana%2C%20gostaria%20de%20agendar%20uma%20consulta!"
+           target="_blank" rel="noopener noreferrer" class="wa-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          Falar pelo WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="location" id="localizacao">
+  <div class="container">
+    <div class="sec-hd">
+      <div class="sec-tag">Localização</div>
+      <h2 class="sec-title">Como Chegar</h2>
+      <div class="sec-bar"></div>
+    </div>
+    <div class="loc-grid">
+      <div class="loc-map">
+        <iframe src="https://www.google.com/maps?q=R.+Moritz+Germano+Hoffmann,+66,+Centro,+Brusque,+SC,+88350-180&output=embed"
+                allowfullscreen="" loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                title="CRF PRIME – Willtay Coworking, Brusque"></iframe>
+      </div>
+      <div class="loc-details">
+        <div class="ld-item">
+          <div class="ld-icon"><i data-lucide="building-2"></i></div>
+          <div class="ld-body"><h4>Local</h4><p>CRF PRIME – Willtay Coworking</p></div>
+        </div>
+        <div class="ld-item">
+          <div class="ld-icon"><i data-lucide="map-pin"></i></div>
+          <div class="ld-body">
+            <h4>Endereço</h4>
+            <p>R. Moritz Germano Hoffmann, 66<br>Centro — Brusque, SC · CEP 88350-180</p>
+          </div>
+        </div>
+        <div class="ld-item">
+          <div class="ld-icon"><i data-lucide="phone"></i></div>
+          <div class="ld-body"><h4>Contato</h4><a href="tel:+5547996656158">(47) 99665-6158</a></div>
+        </div>
+        <div class="ld-item">
+          <div class="ld-icon"><i data-lucide="clock"></i></div>
+          <div class="ld-body"><h4>Horário</h4><p>Segunda a Sexta: sob agendamento<br>Sábado: 09:00 – 14:00</p></div>
+        </div>
+        <a href="https://share.google/P5Bjurv4Z7SEF2b9a" target="_blank" rel="noopener noreferrer" class="ext-link">
+          <i data-lucide="map"></i>
+          Abrir no Google Maps
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-in">
+      <div class="ft-name">Juliana Souza Psicóloga</div>
+      <div class="ft-crp">Espaço Pensar · Sentir · Agir — Brusque, SC</div>
+      <div class="ft-row">
+        <span class="ft-addr">(47) 99665-6158</span>
+        <div class="ft-sep" aria-hidden="true"></div>
+        <span class="ft-dev">Desenvolvido por <a href="https://sanolab.com.br" target="_blank" rel="noopener noreferrer">Sano Lab</a></span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  lucide.createIcons();
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 24), { passive: true });
+  const today = new Date().getDay();
+  const todayEl = document.getElementById('day-' + today);
+  if (todayEl && !todayEl.classList.contains('closed')) todayEl.classList.add('today');
+</script>
+
+</body>
+</html>
